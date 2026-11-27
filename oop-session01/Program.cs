@@ -28,6 +28,34 @@
             // because class is a reference type ==> copying creates two references refer to the same object
             // in Heap and changes to one affect the other 
             #endregion
+
+            #region Q02
+            // Consider the following struct:
+
+            //public struct Shipment
+            //{
+            //public string Description;
+            //public double Weight;
+            //public decimal DeliveryFee;
+            //}
+
+            // a) Identify at least three problems with this design from an encapsulation perspective.
+            // My Answer ==> without using encapsulation there are 3 problems :
+            // 1) There's no way to protect certain values from being changed 
+            // 2) Attribute values can be modified directly from outside the struct ( because attributes have public access modifire)
+            // 3)  It becomes difficult to perform data validation without encapsulation 
+
+            //b) How can private fields and public properties improve this design?
+            // My Answer ==> Making fields private and exposing them through public properties solves
+            // the three problems :
+            // 1)Making the fields private prevents any code outside the struct from
+            //    accessing or modifying them directly ==> changes can only happen
+            //    through the public properties
+            // 2) The set accessor inside the property can add validation before
+            //    storing the value
+            // 3) We can use "private set" to allow
+            //    reading its value from outside ==> but prevent changing it
+            #endregion
         }
     }
 }
