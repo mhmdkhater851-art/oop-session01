@@ -111,7 +111,7 @@ namespace oop_session01
         }
         public void PrintShipment()
         {
-            Console.WriteLine($"TrackingCode: {TrackingCode} - Description: {Description} - Weight: {Weight} - DeliveryFee: {DeliveryFee} - Destination: {Destination.GetFullAddress()} - EstimatedCost: {EstimatedCost}");
+            Console.WriteLine($"---Tracking Code: {TrackingCode} Description: {Description} Weight: {Weight} KG Delivery Fee: {DeliveryFee} EGP Destination: {Destination.GetFullAddress()} Estimated Cost: {EstimatedCost} EGP");
         }
 
         #endregion

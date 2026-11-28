@@ -37,9 +37,8 @@ namespace oop_session01
 
         public string GetFullAddress()
         {
-            return $"City: {City} , Street: {Street} , BuildingNumber: {BuildingNumber}";
+            return $"{BuildingNumber} {Street}, {City}";
         }
 
-        
     }
 }

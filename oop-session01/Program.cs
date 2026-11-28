@@ -73,6 +73,75 @@ namespace oop_session01
 
             #endregion
 
+            bool isParsed;
+            int buildingNumber;
+            double weight;
+            decimal deliveryFee;
+            DeliveryCenter deliveryCenter = new DeliveryCenter();
+            for (int i=0;i<3;i++)
+            {
+                Console.WriteLine($"Enter Shipment {i+1} Data");
+                Console.Write("TrackingCode: ");
+                string? trackingCode = Console.ReadLine();
+                Console.Write("Description: ");
+                string? description = Console.ReadLine();
+                do
+                {
+                    Console.Write("Weight:");
+                    isParsed = double.TryParse(Console.ReadLine(), out  weight);
+                } while (!isParsed);
+                do
+                {
+                    Console.Write("DeliveryFee:");
+                    isParsed = decimal.TryParse(Console.ReadLine(), out  deliveryFee);
+                } while (!isParsed);
+                Console.Write("City:");
+                string? city = Console.ReadLine();
+
+                Console.Write("Street: ");
+                string? street = Console.ReadLine();
+
+               
+                do
+                {
+                    Console.Write("Building Number:");
+                    isParsed = int.TryParse(Console.ReadLine(), out  buildingNumber);
+                } while (!isParsed);
+
+                DeliveryAddress address = new DeliveryAddress(city , street , buildingNumber);
+
+                Shipment newShipment = new Shipment(trackingCode, description, weight, deliveryFee, address);
+
+                deliveryCenter.AddShipment(newShipment);
+
+                Console.WriteLine("Shipment added successfully.");
+            }
+            Console.WriteLine("--- All Shipments ---");
+            for (int i=0; i<3; i++)
+            {
+                deliveryCenter[i].PrintShipment();
+            }
+
+            Console.Write("Enter a tracking code to search:");
+            string? searchCode = Console.ReadLine();
+            Shipment foundShipment = deliveryCenter[searchCode];
+
+            if (foundShipment.TrackingCode != null)
+            {
+                Console.WriteLine($"Shipment Found: {foundShipment.TrackingCode} - {foundShipment.Description}");
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+
+            Console.WriteLine(" --- Struct Copy Test ---");
+            DeliveryAddress originalAddress = deliveryCenter[0].Destination;
+            DeliveryAddress copiedAddress = originalAddress;
+            copiedAddress.Street = "Makram Ebeid Street";
+            copiedAddress.BuildingNumber = 20;
+            Console.WriteLine($"Original Address: {originalAddress.GetFullAddress()}");
+            Console.WriteLine($"Copied Address: {copiedAddress.GetFullAddress()}");
 
         }
     }
