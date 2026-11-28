@@ -64,14 +64,16 @@ namespace oop_session01
             //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
             //the original did not change.
 
-            DeliveryAddress delivery_1 = new DeliveryAddress("Cairo", "Al Mo3z" , 10);
-            DeliveryAddress delivery_2;
-            delivery_2 = delivery_1;
-            delivery_2.BuildingNumber = 5;
-            Console.WriteLine(delivery_1.GetFullAddress());
-            Console.WriteLine(delivery_2.GetFullAddress());
+            //DeliveryAddress delivery_1 = new DeliveryAddress("Cairo", "Al Mo3z" , 10);
+            //DeliveryAddress delivery_2;
+            //delivery_2 = delivery_1;
+            //delivery_2.BuildingNumber = 5;
+            //Console.WriteLine(delivery_1.GetFullAddress());
+            //Console.WriteLine(delivery_2.GetFullAddress());
 
             #endregion
+
+
         }
     }
 }
